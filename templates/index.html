@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commentary to Sports Podcast AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0B0B0B;
+      --bg-card: #141414;
+      --bg-card-subtle: #1c1c1c;
+      --bg-input: #1f1f1f;
+      --gold-primary: #D4AF37;
+      --gold-hover: #E5C158;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --gold-subtle: rgba(212, 175, 55, 0.12);
+      --text-main: #EDEDED;
+      --text-muted: #9E9E9E;
+      --text-dim: #686868;
+      --success: #10B981;
+      --error: #EF4444;
+      --host1-accent: #D4AF37;
+      --host2-accent: #38BDF8;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-heading: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+        radial-gradient(circle at 10% 90%, rgba(212, 175, 55, 0.04) 0%, transparent 40%);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      width: 100%;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      background: var(--gold-subtle);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .badge-pill svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(135deg, #FFF 30%, var(--gold-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Warning / Alerts */
+    .alert-banner {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .alert-banner.warning {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-border);
+    }
+
+    .alert-banner .alert-title {
+      font-weight: 700;
+      color: #FFF;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .alert-banner .alert-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .code-chip {
+      background: #000;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #333;
+      font-family: monospace;
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      user-select: all;
+    }
+
+    /* Main Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 24px var(--gold-glow);
+      position: relative;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--gold-subtle);
+      color: var(--gold-primary);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.01em;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid #2a2a2a;
+      border-radius: var(--radius-sm);
+      padding: 14px 14px 14px 44px;
+      color: #FFF;
+      font-size: 1rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px var(--gold-glow);
+    }
+
+    /* File drop area */
+    .file-dropzone {
+      border: 2px dashed #333;
+      border-radius: var(--radius-md);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .file-dropzone:hover,
+    .file-dropzone.dragover {
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.04);
+    }
+
+    .file-dropzone svg {
+      width: 36px;
+      height: 36px;
+      color: var(--gold-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .file-dropzone p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .file-dropzone span.highlight {
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    /* Settings Collapsible */
+    .settings-toggle {
+      background: transparent;
+      border: none;
+      color: var(--gold-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 1.25rem;
+      padding: 0;
+    }
+
+    .settings-toggle:hover {
+      color: var(--gold-hover);
+    }
+
+    .settings-panel {
+      display: none;
+      padding: 1.25rem;
+      background: var(--bg-card-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid #2a2a2a;
+      margin-bottom: 1.5rem;
+    }
+
+    .settings-panel.open {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Primary Action Button */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-primary) 0%, #B89025 100%);
+      color: #000;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 16px 24px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--gold-glow);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--gold-hover) 0%, var(--gold-primary) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Stepper Progress Bar */
+    .pipeline-progress {
+      display: none;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #222;
+    }
+
+    .pipeline-progress.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .stepper::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: #262626;
+      z-index: 1;
+    }
+
+    .step-item {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 75px;
+      text-align: center;
+    }
+
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #181818;
+      border: 2px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+    }
+
+    .step-item.active .step-circle {
+      border-color: var(--gold-primary);
+      background: var(--gold-subtle);
+      color: var(--gold-primary);
+      box-shadow: 0 0 15px var(--gold-glow);
+      animation: pulse 1.8s infinite;
+    }
+
+    .step-item.completed .step-circle {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .step-item.active .step-label {
+      color: var(--gold-primary);
+    }
+
+    .step-item.completed .step-label {
+      color: #FFF;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #1e1e1e;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 1px solid #2a2a2a;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #B89025, var(--gold-primary));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .status-text-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-top-color: var(--gold-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* Output Studio Section */
+    .studio-results {
+      display: none;
+      margin-top: 2.5rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .studio-results.active {
+      display: block;
+    }
+
+    /* Audio Player Card */
+    .player-card {
+      background: linear-gradient(135deg, #181818 0%, #121212 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .player-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .player-meta h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .player-meta p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    audio {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      outline: none;
+      filter: invert(0.9) hue-rotate(170deg);
+    }
+
+    .player-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-download {
+      background: var(--gold-primary);
+      color: #000;
+      border: 1px solid var(--gold-primary);
+    }
+
+    .btn-download:hover {
+      background: var(--gold-hover);
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-subtle);
+      color: #FFF;
+      border: 1px solid #333;
+    }
+
+    .btn-secondary:hover {
+      border-color: #555;
+    }
+
+    /* Dialogue Turns Display */
+    .dialogue-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .dialogue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #222;
+    }
+
+    .dialogue-header h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: #FFF;
+    }
+
+    .script-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .script-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .script-list::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+
+    .turn-bubble {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      position: relative;
+      border: 1px solid transparent;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .turn-bubble.host1 {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: rgba(212, 175, 55, 0.25);
+      border-left: 4px solid var(--host1-accent);
+      margin-right: 2rem;
+    }
+
+    .turn-bubble.host2 {
+      background: rgba(56, 189, 248, 0.07);
+      border-color: rgba(56, 189, 248, 0.22);
+      border-left: 4px solid var(--host2-accent);
+      margin-left: 2rem;
+    }
+
+    .turn-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .turn-bubble.host1 .turn-author {
+      color: var(--host1-accent);
+    }
+
+    .turn-bubble.host2 .turn-author {
+      color: var(--host2-accent);
+    }
+
+    .turn-text {
+      color: #E2E8F0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Transcript Raw Tab */
+    .raw-transcript-box {
+      display: none;
+      background: #000;
+      border: 1px solid #222;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #A3A3A3;
+      max-height: 480px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Animations */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .container { padding: 1.5rem 1rem 3rem; }
+      .card { padding: 1.25rem; }
+      .stepper { overflow-x: auto; padding-bottom: 8px; }
+      .turn-bubble.host1 { margin-right: 0; }
+      .turn-bubble.host2 { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge-pill">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+        AI Sports Broadcast Studio
+      </div>
+      <h1>Commentary to Sports Podcast</h1>
+      <p class="subtitle">Turn raw commentary into an electric two-host sports debate podcast using Gemini 2.5 Flash, faster-whisper, and Edge TTS.</p>
+    </header>
+
+    {% if not ffmpeg_ready %}
+    <!-- FFmpeg warning banner -->
+    <div class="alert-banner">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <div class="alert-title">FFmpeg Missing From PATH</div>
+        <div class="alert-desc">
+          yt-dlp and Pydub require FFmpeg to extract and concatenate audio. On Windows, install it easily by running: 
+          <code class="code-chip">winget install Gyan.FFmpeg</code> in PowerShell, then restart this application.
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Input Card -->
+    <div class="card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabYoutube" onclick="switchInputMode('youtube')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          YouTube Commentary URL
+        </button>
+        <button type="button" class="tab-btn" id="tabUpload" onclick="switchInputMode('upload')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Local Audio File
+        </button>
+      </div>
+
+      <!-- Mode 1: YouTube -->
+      <div id="youtubeInputSection" class="form-group">
+        <label for="ytUrl">YouTube Sports Highlight or Commentary Video</label>
+        <div class="input-wrapper">
+          <span class="input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </span>
+          <input type="text" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+      </div>
+
+      <!-- Mode 2: File Upload -->
+      <div id="uploadInputSection" class="form-group" style="display: none;">
+        <label>Audio File (.mp3, .wav, .m4a)</label>
+        <div class="file-dropzone" id="dropzone" onclick="document.getElementById('audioFileInput').click()">
+          <input type="file" id="audioFileInput" accept="audio/*" style="display: none;" onchange="handleFileSelect(this)" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <p id="fileLabel"><span class="highlight">Click to select audio</span> or drag and drop file here</p>
+        </div>
+      </div>
+
+      <!-- Optional Settings Collapsible -->
+      <button type="button" class="settings-toggle" onclick="toggleSettings()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span id="settingsToggleText">Show Advanced AI Settings</span>
+      </button>
+
+      <div class="settings-panel" id="settingsPanel">
+        <div class="settings-grid">
+          <div>
+            <label for="apiKeyInput">Gemini API Key {% if has_gemini_key %}<span style="color: var(--success); font-weight: normal;">(Configured via .env)</span>{% endif %}</label>
+            <input type="password" id="apiKeyInput" placeholder="{% if has_gemini_key %}Using key from .env{% else %}Paste AI Studio Gemini Key{% endif %}" />
+          </div>
+          <div>
+            <label for="whisperModel">Faster-Whisper Model</label>
+            <select id="whisperModel">
+              <option value="base" {% if default_whisper_model == 'base' %}selected{% endif %}>base (Fast, low RAM, int8)</option>
+              <option value="small" {% if default_whisper_model == 'small' %}selected{% endif %}>small (Higher accuracy, int8)</option>
+              <option value="tiny">tiny (Ultra fast)</option>
+            </select>
+          </div>
+          <div>
+            <label for="host1Voice">Host 1 Voice (Color Analyst)</label>
+            <select id="host1Voice">
+              <option value="en-US-AndrewNeural" selected>Coach Andrew (en-US-AndrewNeural)</option>
+              <option value="en-US-GuyNeural">Guy (en-US-GuyNeural)</option>
+              <option value="en-GB-RyanNeural">Ryan UK (en-GB-RyanNeural)</option>
+            </select>
+          </div>
+          <div>
+            <label for="host2Voice">Host 2 Voice (Play-by-Play)</label>
+            <select id="host2Voice">
+              <option value="en-US-EmmaNeural" selected>Emma Vance (en-US-EmmaNeural)</option>
+              <option value="en-US-AvaNeural">Ava (en-US-AvaNeural)</option>
+              <option value="en-GB-SoniaNeural">Sonia UK (en-GB-SoniaNeural)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <button type="button" class="btn-primary" id="startBtn" onclick="startGeneration()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        GENERATE SPORTS PODCAST
+      </button>
+
+      <!-- Stepper Progress Bar -->
+      <div class="pipeline-progress" id="progressSection">
+        <div class="stepper">
+          <div class="step-item" id="step-downloading">
+            <div class="step-circle">1</div>
+            <div class="step-label">Ingest</div>
+          </div>
+          <div class="step-item" id="step-transcribing">
+            <div class="step-circle">2</div>
+            <div class="step-label">Transcribe</div>
+          </div>
+          <div class="step-item" id="step-scripting">
+            <div class="step-circle">3</div>
+            <div class="step-label">Script</div>
+          </div>
+          <div class="step-item" id="step-voicing">
+            <div class="step-circle">4</div>
+            <div class="step-label">Voice</div>
+          </div>
+          <div class="step-item" id="step-mixing">
+            <div class="step-circle">5</div>
+            <div class="step-label">Mix</div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="status-text-row">
+          <div class="live-status">
+            <div class="spinner" id="liveSpinner"></div>
+            <span id="statusMessage">Initializing pipeline...</span>
+          </div>
+          <span id="percentText" style="font-weight: 700; color: var(--gold-primary);">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Studio Results -->
+    <div class="studio-results" id="resultsSection">
+      <!-- Player Card -->
+      <div class="player-card">
+        <div class="player-header">
+          <div class="player-meta">
+            <h3>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold-primary)" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              Final Two-Host Sports Podcast
+            </h3>
+            <p>Mastered with natural 250ms cadence and stereo voice separation.</p>
+          </div>
+          <div class="player-actions">
+            <a href="#" id="downloadBtn" class="btn-action btn-download" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download MP3
+            </a>
+            <button type="button" class="btn-action btn-secondary" onclick="resetStudio()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              Create Another
+            </button>
+          </div>
+        </div>
+        <audio id="audioPlayer" controls preload="auto"></audio>
+      </div>
+
+      <!-- Dialogue Turns Display -->
+      <div class="dialogue-wrapper">
+        <div class="dialogue-header">
+          <h3>Generated Podcast Script</h3>
+          <div style="display: flex; gap: 8px;">
+            <button class="tab-btn active" id="btnViewScript" style="padding: 6px 14px; font-size: 0.85rem;" onclick="toggleScriptView('script')">Dialogue</button>
+            <button class="tab-btn" id="btnViewTranscript" style="padding: 6px 14px; font-size: 0.85rem;" onclick="toggleScriptView('transcript')">Raw Transcript</button>
+          </div>
+        </div>
+
+        <div class="script-list" id="scriptTurnsList">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="raw-transcript-box" id="rawTranscriptBox"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentInputMode = 'youtube';
+    let selectedFile = null;
+    let eventSource = null;
+
+    function switchInputMode(mode) {
+      currentInputMode = mode;
+      const ytTab = document.getElementById('tabYoutube');
+      const upTab = document.getElementById('tabUpload');
+      const ytSec = document.getElementById('youtubeInputSection');
+      const upSec = document.getElementById('uploadInputSection');
+
+      if (mode === 'youtube') {
+        ytTab.classList.add('active');
+        upTab.classList.remove('active');
+        ytSec.style.display = 'block';
+        upSec.style.display = 'none';
+      } else {
+        upTab.classList.add('active');
+        ytTab.classList.remove('active');
+        upSec.style.display = 'block';
+        ytSec.style.display = 'none';
+      }
+    }
+
+    function toggleSettings() {
+      const panel = document.getElementById('settingsPanel');
+      const text = document.getElementById('settingsToggleText');
+      if (panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        text.innerText = 'Show Advanced AI Settings';
+      } else {
+        panel.classList.add('open');
+        text.innerText = 'Hide Advanced AI Settings';
+      }
+    }
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        selectedFile = input.files[0];
+        document.getElementById('fileLabel').innerHTML = `Selected: <span class="highlight">${selectedFile.name}</span> (${(selectedFile.size / 1024 / 1024).toFixed(2)} MB)`;
+      }
+    }
+
+    // Drag and drop support
+    const dropzone = document.getElementById('dropzone');
+    ['dragenter', 'dragover'].forEach(name => {
+      dropzone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(name => {
+      dropzone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+      });
+    });
+    dropzone.addEventListener('drop', (e) => {
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        selectedFile = e.dataTransfer.files[0];
+        document.getElementById('fileLabel').innerHTML = `Selected: <span class="highlight">${selectedFile.name}</span> (${(selectedFile.size / 1024 / 1024).toFixed(2)} MB)`;
+      }
+    });
+
+    const stepsOrder = ['downloading', 'transcribing', 'scripting', 'voicing', 'mixing', 'completed'];
+
+    function updateStepIndicator(stepName, percent, message) {
+      document.getElementById('progressFill').style.width = percent + '%';
+      document.getElementById('percentText').innerText = percent + '%';
+      document.getElementById('statusMessage').innerText = message;
+
+      const currentIndex = stepsOrder.indexOf(stepName);
+
+      stepsOrder.forEach((s, idx) => {
+        const el = document.getElementById(`step-${s}`);
+        if (!el) return;
+        if (idx < currentIndex) {
+          el.className = 'step-item completed';
+        } else if (idx === currentIndex) {
+          el.className = 'step-item active';
+        } else {
+          el.className = 'step-item';
+        }
+      });
+    }
+
+    async function startGeneration() {
+      const ytUrl = document.getElementById('ytUrl').value.trim();
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      const whisperModel = document.getElementById('whisperModel').value;
+      const host1Voice = document.getElementById('host1Voice').value;
+      const host2Voice = document.getElementById('host2Voice').value;
+
+      if (currentInputMode === 'youtube' && !ytUrl) {
+        alert('Please enter a YouTube video URL.');
+        return;
+      }
+      if (currentInputMode === 'upload' && !selectedFile) {
+        alert('Please select an audio file to upload.');
+        return;
+      }
+
+      // Prepare payload
+      const formData = new FormData();
+      if (currentInputMode === 'youtube') {
+        formData.append('youtube_url', ytUrl);
+      } else {
+        formData.append('audio_file', selectedFile);
+      }
+      if (apiKey) formData.append('gemini_api_key', apiKey);
+      formData.append('whisper_model', whisperModel);
+      formData.append('host1_voice', host1Voice);
+      formData.append('host2_voice', host2Voice);
+
+      // Disable button, show progress
+      const startBtn = document.getElementById('startBtn');
+      startBtn.disabled = true;
+      document.getElementById('progressSection').classList.add('active');
+      document.getElementById('resultsSection').classList.remove('active');
+      document.getElementById('liveSpinner').style.display = 'block';
+
+      try {
+        const response = await fetch('/api/process', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const resData = await response.json();
+        if (!response.ok) {
+          throw new Error(resData.detail || 'Failed to start pipeline.');
+        }
+
+        const jobId = resData.job_id;
+        connectJobStream(jobId);
+
+      } catch (err) {
+        alert('Error: ' + err.message);
+        startBtn.disabled = false;
+        document.getElementById('liveSpinner').style.display = 'none';
+      }
+    }
+
+    function connectJobStream(jobId) {
+      if (eventSource) eventSource.close();
+
+      eventSource = new EventSource(`/api/stream/${jobId}`);
+
+      eventSource.onmessage = function (e) {
+        if (!e.data || e.data.startsWith(':')) return; // ignore keepalive
+        const event = JSON.parse(e.data);
+
+        updateStepIndicator(event.step, event.percent, event.message);
+
+        if (event.data && event.data.transcript) {
+          document.getElementById('rawTranscriptBox').innerText = event.data.transcript;
+        }
+
+        if (event.data && event.data.script) {
+          renderScriptTurns(event.data.script);
+        }
+
+        if (event.step === 'completed') {
+          eventSource.close();
+          document.getElementById('liveSpinner').style.display = 'none';
+          document.getElementById('startBtn').disabled = false;
+          stepsOrder.forEach(s => {
+            const el = document.getElementById(`step-${s}`);
+            if (el) el.className = 'step-item completed';
+          });
+          showResults(event.data);
+        } else if (event.step === 'error') {
+          eventSource.close();
+          document.getElementById('liveSpinner').style.display = 'none';
+          document.getElementById('startBtn').disabled = false;
+          alert('Generation failed: ' + event.message);
+        }
+      };
+
+      eventSource.onerror = function () {
+        // Fallback polling check
+        setTimeout(async () => {
+          try {
+            const res = await fetch(`/api/job/${jobId}`);
+            if (res.ok) {
+              const job = await res.json();
+              if (job.completed && job.data) {
+                showResults(job.data);
+              }
+            }
+          } catch(e) {}
+        }, 3000);
+      };
+    }
+
+    function renderScriptTurns(turns) {
+      const container = document.getElementById('scriptTurnsList');
+      container.innerHTML = '';
+      turns.forEach(turn => {
+        const isHost1 = turn.speaker === 'Host1';
+        const speakerName = isHost1 ? 'Coach Andrew (Host 1)' : 'Emma Vance (Host 2)';
+        const bubble = document.createElement('div');
+        bubble.className = `turn-bubble ${isHost1 ? 'host1' : 'host2'}`;
+        bubble.innerHTML = `
+          <div class="turn-author">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            ${speakerName}
+          </div>
+          <div class="turn-text">${escapeHtml(turn.text)}</div>
+        `;
+        container.appendChild(bubble);
+      });
+    }
+
+    function showResults(data) {
+      const resultsSec = document.getElementById('resultsSection');
+      resultsSec.classList.add('active');
+
+      const audioPlayer = document.getElementById('audioPlayer');
+      audioPlayer.src = data.audio_url || data.download_url;
+      audioPlayer.load();
+
+      const dlBtn = document.getElementById('downloadBtn');
+      dlBtn.href = data.download_url;
+      dlBtn.setAttribute('download', data.filename || 'sports_podcast.mp3');
+
+      // Scroll to player smoothly
+      resultsSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleScriptView(view) {
+      const scriptList = document.getElementById('scriptTurnsList');
+      const rawBox = document.getElementById('rawTranscriptBox');
+      const btnScript = document.getElementById('btnViewScript');
+      const btnRaw = document.getElementById('btnViewTranscript');
+
+      if (view === 'script') {
+        scriptList.style.display = 'flex';
+        rawBox.style.display = 'none';
+        btnScript.classList.add('active');
+        btnRaw.classList.remove('active');
+      } else {
+        scriptList.style.display = 'none';
+        rawBox.style.display = 'block';
+        btnRaw.classList.add('active');
+        btnScript.classList.remove('active');
+      }
+    }
+
+    function resetStudio() {
+      if (eventSource) eventSource.close();
+      document.getElementById('resultsSection').classList.remove('active');
+      document.getElementById('progressSection').classList.remove('active');
+      document.getElementById('progressFill').style.width = '0%';
+      document.getElementById('percentText').innerText = '0%';
+      document.getElementById('startBtn').disabled = false;
+      document.getElementById('ytUrl').value = '';
+      selectedFile = null;
+      document.getElementById('fileLabel').innerHTML = '<span class="highlight">Click to select audio</span> or drag and drop file here';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag] || tag));
+    }
+  </script>
+</body>
+</html>
